@@ -1,0 +1,58 @@
+<div class="outstanding-wrapper">
+    <p class="orders-note">
+    Only Last 30 days transaction will be displayed. To track delivery status of the order.
+  </p>
+ 
+<table class="outstanding-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Order No</th>
+        <th>Date</th>
+        <th>Qty</th>
+        <th>Delivery at</th>
+        <th>Status</th>        
+        <th>Action</th>        
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of ordersList">
+        <td><img style="height: 30px;" [src]="order.status === 'PENDING' ? questionIcon : checkIcon" alt="status icon" /></td>
+        <td>{{ order.id }}</td>
+        <td> {{ order.date | date:'dd-MM-yyyy HH:mm:ss' }}</td>
+        <td>{{ order.qty }}</td>
+        <td>{{ order.delivery_at }}</td>
+        <td><span [class.pending]="order.status === 'PENDING'" 
+              [class.delivered]="order.status === 'DELIVERED'">
+          {{ order.status }}
+        </span></td>
+        <td><div class="edit-iscon" (click)="openUpdateDialog(order)"><i class="fa fa-edit"></i></div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+<!-- Update Dialog -->
+<div class="update-dialog-backdrop" *ngIf="showUpdateDialog">
+  <div class="update-dialog">
+    <div class="dialog-header">
+      <h3 style="color: white;">Update Order</h3>
+      <span class="close-btn" (click)="closeUpdateDialog()">×</span>
+    </div>
+
+    <div class="form-group">
+      <label>Enter Quantity *</label>
+      <input type="number" [(ngModel)]="updatedQty" />
+    </div>
+
+    <div class="form-group">
+      <label>Enter Delivery At *</label>
+      <input type="text" [(ngModel)]="updatedDelivery" />
+    </div>
+
+    <button class="update-btn" (click)="updateOrder()">UPDATE</button>
+  </div>
+</div>

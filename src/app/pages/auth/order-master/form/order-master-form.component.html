@@ -1,0 +1,116 @@
+<div class="col-md-12">
+  <div class="card">
+    <div class="card-header">
+      <strong> Order Form </strong>
+    </div>
+    <div class="card-block mt-3">
+      <form class="form-horizontal" [formGroup]="userForm" (ngSubmit)="addOrUpdate(userForm)" *ngIf="orderDetails">
+
+        <div class="form-group row">
+          <label class="col-md-3 form-control-label pl-5" for="text-input">Order Number</label>
+          <div class="col-md-9">
+            <label class="col-md-12 form-control-label text-bold-700 text-danger p-0 pb-2" for="text-input" style="font-weight: 700 !important;">{{id}}</label>
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-md-3 form-control-label pl-5" for="text-input">Group ID</label>
+          <div class="col-md-9">
+            <label class="col-md-12 form-control-label p-0 pb-2" for="text-input">{{orderDetails.group_id}}</label>
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-md-3 form-control-label pl-5" for="text-input">Company Name</label>
+          <div class="col-md-9">
+            <label class="col-md-12 form-control-label p-0 pb-2" for="text-input">{{orderDetails.company_name}}</label>
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-md-3 form-control-label pl-5" for="text-input">Quality</label>
+          <div class="col-md-9">
+            <label class="col-md-12 form-control-label p-0 pb-2" for="text-input">{{orderDetails.quality}}</label>
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-md-3 form-control-label pl-5" for="text-input">Length X Width</label>
+          <div class="col-md-9">
+            <label class="col-md-12 form-control-label p-0 pb-2" for="text-input">{{orderDetails.size_inch_length}} X {{orderDetails.size_inch_width}} <span *ngIf="orderDetails.is_reel == 'Yes'" class="inactiverow-color" style="font-weight: 700 !important;">(Reel Cuting)</span></label>
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-md-3 form-control-label pl-5" for="text-input">GSM</label>
+          <div class="col-md-9">
+            <label class="col-md-12 form-control-label p-0 pb-2" for="text-input">{{orderDetails.gsm}}</label>
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-md-3 form-control-label pl-5" for="text-input">Qty</label>
+          <div class="col-md-9">
+            <label class="col-md-12 form-control-label p-0 pb-2" for="text-input">{{orderDetails.qty}}</label>
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-md-3 form-control-label pl-5" for="text-input">Godown</label>
+          <div class="col-md-9">
+            <label class="col-md-12 form-control-label p-0 pb-2" for="text-input">{{orderDetails.gwd || '-'}}</label>
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-md-3 form-control-label pl-5" for="text-input">Delivery At</label>
+          <div class="col-md-9">
+            <label class="col-md-12 form-control-label p-0 pb-2" for="text-input">{{orderDetails.delivery_at}}</label>
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-md-3 form-control-label pl-5" for="text-input">Date/Time</label>
+          <div class="col-md-9">
+            <label class="col-md-12 form-control-label p-0 pb-2" for="text-input">{{orderDetails.date | dateTimePipe : 'YYYY-MM-DD HH:mm:ss'}}</label>
+          </div>
+        </div>
+        <div class="form-group row" *ngIf="orderDetails.history">
+          <label class="col-md-3 form-control-label pl-5" for="text-input">User Searched Size Was (h x w)</label>
+          <div class="col-md-9">
+            <label class="col-md-12 form-control-label p-0 pb-2" for="text-input">{{orderDetails.history.size_in_inch }} {{orderDetails.history.gsm ? '('+orderDetails.history.gsm+')': ''}}</label>
+          </div>
+        </div>
+
+        <div class="form-group row">
+          <label class="col-md-3 form-control-label pl-5 requiredField pb-2" for="text-input">Status</label>
+          <div class="col-md-9">
+            <label for="radio2">
+              <input type="radio" formControlName="status" value="P"> Pending
+            </label> &nbsp;&nbsp;&nbsp;
+            <label for="radio1">
+              <input type="radio" formControlName="status" value="B"> Booked
+            </label> &nbsp;&nbsp;&nbsp;
+            <label for="radio1">
+              <input type="radio" formControlName="status" value="NS"> Not In Stock
+            </label> &nbsp;&nbsp;&nbsp;
+            <label for="radio1">
+              <input type="radio" formControlName="status" value="C"> Cancel
+            </label>
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-md-3 form-control-label pl-5" for="text-input">Challan Number</label>
+          <div class="col-md-9">
+            <input type="text" formControlName="challan_number" id="text-input" class="form-control"
+              placeholder="Challan Number">
+          </div>
+        </div>
+
+        <div class="form-group row text-center">
+          <div class="col-md-5">
+            <button type="submit" [disabled]="isProcessing" class="btn btn-success btn-primary">
+              Submit <i class="ft-thumbs-up position-right"></i>
+            </button> &nbsp;&nbsp;&nbsp;
+
+            <button class="btn btn-success" type="button" (click)="cancel()"> Cancel </button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="card-footer">
+
+    </div>
+  </div>
+</div>

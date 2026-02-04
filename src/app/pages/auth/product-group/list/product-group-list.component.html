@@ -1,0 +1,117 @@
+<section id="configuration">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-12">
+                            <span class="card-title font-medium-3">Product Group</span>
+                            <button type="button" class="btn btn-success btn-primary btn-min-width mb-1 ml-2"
+                                [routerLink]="['/auth/product-group/form/new']">
+                                <i class="ft-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body collapse show">
+
+                    <div class="card-block card-dashboard" style="overflow-x: scroll;">
+                        <table class="table table-bordered default-ordering">
+                            <thead>
+                                <tr>
+                                    <th style="width: 80px">Action</th>
+                                    <th>
+                                        <a (click)="sort('group_name')">Group Name
+                                            <span *ngIf="key =='group_name'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('is_reel')">Reel Search ?
+                                            <span *ngIf="key =='is_reel'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                </tr>
+                                <tr class="searchRow">
+                                    <th>
+                                        <a class="primary p-0" data-original-title="" title="Search"
+                                            (click)="getData()">
+                                            <i class="fa fa-search font-medium-1 mr-1"></i>
+                                        </a> &nbsp;&nbsp;
+                                        <a class="danger p-0" data-original-title="" title="Clear" (click)="getReset()">
+                                            <i class="fa fa-remove font-medium-1 mr-1"></i>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.group_name" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <select [(ngModel)]="search.is_reel" (change)="getData()">
+                                            <option value=""> All </option>
+                                            <option value="Yes"> Yes </option>
+                                            <option value="No"> No </option>
+                                        </select>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let d of itemArray |  paginate: {
+                                                              itemsPerPage: paginationData.per_page,
+                                                              currentPage: paginationData.current_page,
+                                                              totalItems: paginationData.total,
+                                                              id: 'response-list'
+                                                      }">
+                                    <td>
+                                        <a class="warning p-0" data-original-title="" title="Edit"
+                                            [routerLink]="['/auth/product-group/form/'+d.id]">
+                                            <i class="fa fa-edit font-medium-1 mr-2"></i>
+                                        </a>
+                                        <a class="danger p-0" data-original-title="" title="Delete"
+                                            (click)="open(content, d.id)">
+                                            <i class="fa fa-trash font-medium-1 mr-2"></i>
+                                        </a>
+                                    </td>
+                                    <td>{{d.group_name}}</td>
+                                    <td>{{d.is_reel}}</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>Action</th>
+                                    <th>Group Name</th>
+                                    <th>Reel Search ?</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <div>
+                            <div class="row pull-left col-md-6 col-sm-12">
+                                Showing {{paginationData.from}} to {{paginationData.to}} of {{paginationData.total}}
+                                Entries
+                            </div>
+
+                            <div class="row pull-right col-md-6 col-sm-12">
+                                <nav>
+                                    <pagination-controls id="response-list" (pageChange)="getData($event)">
+                                    </pagination-controls>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <ng-template #content let-c="close" let-d="dismiss">
+        <div class="modal-header">
+            <h4 class="modal-title">Delete Product Group</h4>
+            <button type="button" class="close" aria-label="Close" (click)="d('Cross click')">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            Are you sure you want to delete the product group ?
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" (click)="c('Close click')">Delete</button>
+        </div>
+    </ng-template>
+</section>

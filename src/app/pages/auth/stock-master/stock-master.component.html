@@ -1,0 +1,212 @@
+<section id="configuration">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-12">
+                            <span class="card-title font-medium-3">Stock Master</span>
+                            <button type="button" class="btn btn-success btn-primary btn-min-width mb-1 ml-2"  (click)="getReset()">
+                                <i class="fa fa-remove"></i> Clear Filters
+                            </button>
+                            <span class="card-title font-medium-1 float-right text-bold-700">Total Weight : {{totalStockWeight}}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body collapse show">
+                    
+                    <div class="card-block card-dashboard" style="overflow-x: scroll;">
+                        <table class="table table-bordered default-ordering">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <a (click)="sort('gsm')">GSM
+                                            <span *ngIf="key =='gsm'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('size_inch_length')">Size Inch Length
+                                            <span *ngIf="key =='size_inch_length'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('size_inch_width')">Size Inch Width
+                                            <span *ngIf="key =='size_inch_width'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('size_cms_length')">Size Cms Length
+                                            <span *ngIf="key =='size_cms_length'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('size_cms_width')">Size Cms Width
+                                            <span *ngIf="key =='size_cms_width'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('pkt_grs_weight')">Pkt Grs Weight
+                                            <span *ngIf="key =='pkt_grs_weight'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('sheet')">Sheet
+                                            <span *ngIf="key =='sheet'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('bdls')">Bdls
+                                            <span *ngIf="key =='bdls'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('pkg_mode')">Pkg Mode
+                                            <span *ngIf="key =='pkg_mode'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('pkt_grs')">Pkt Grs
+                                            <span *ngIf="key =='pkt_grs'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('weight')">Weight
+                                            <span *ngIf="key =='weight'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('quality')">Quality
+                                            <span *ngIf="key =='quality'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('gwd')">Gwd
+                                            <span *ngIf="key =='gwd'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('loc')">Loc
+                                            <span *ngIf="key =='loc'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('eta')">ETA
+                                            <span *ngIf="key =='eta'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                </tr>
+                                <tr class="searchRow">
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.gsm" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.size_inch_length" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.size_inch_width" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.size_cms_length" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.size_cms_width" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.pkt_grs_weight" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.sheet" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.bdls" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.pkg_mode" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.pkt_grs" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.weight" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.quality" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.gwd" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.loc" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.eta" (keyup)="getData()">
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let d of itemArray |  paginate: {
+                                        itemsPerPage: paginationData.per_page,
+                                        currentPage: paginationData.current_page,
+                                        totalItems: paginationData.total,
+                                        id: 'response-list'
+                                    }" [ngStyle]="{'background': d.eta !== 'Available' && d.eta != '' ? 'yellow' : ''}">
+                                    <td>{{d.gsm}}</td>
+                                    <td>{{d.size_inch_length}}</td>
+                                    <td>{{d.size_inch_width}}</td>
+                                    <td>{{d.size_cms_length}}</td>
+                                    <td>{{d.size_cms_width}}</td>
+                                    <td>{{d.pkt_grs_weight}}</td>
+                                    <td>{{d.sheet}}</td>
+                                    <td>{{d.bdls}}</td>
+                                    <td>{{d.pkg_mode}}</td>
+                                    <td>{{d.pkt_grs}}</td>
+                                    <td>{{d.weight}}</td>
+                                    <td>{{d.quality}}</td>
+                                    <td>{{d.gwd}}</td>
+                                    <td>{{d.loc}}</td>
+                                    <td [ngStyle]="{'color': d.eta === 'Available' ? 'green' : 'red', 'font-weight': 'bold'}">
+                                        <ng-container
+                                            *ngIf="d.eta === 'Available'; else showDate">{{d.eta}}</ng-container>
+                                        <ng-template #showDate>{{d.eta | date:'dd-MM-yyyy'}}</ng-template>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>GSM</th>
+                                    <th>Size Inch Length</th>
+                                    <th>Size Inch Width</th>
+                                    <th>Size Cms Length</th>
+                                    <th>Size Cms Width</th>
+                                    <th>Pkt Grs Weight</th>
+                                    <th>Sheet</th>
+                                    <th>Bdls</th>
+                                    <th>Pkg Mode</th>
+                                    <th>Pkt Grs</th>
+                                    <th>Weight</th>
+                                    <th>Quality</th>
+                                    <th>Gwd</th>
+                                    <th>Loc</th>
+                                    <th>ETA</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <div>
+                            <div class="row pull-left col-md-6 col-sm-12">
+                                Showing {{paginationData.from}} to {{paginationData.to}} of {{paginationData.total}}
+                                Entries
+                            </div>
+
+                            <div class="row pull-right col-md-6 col-sm-12">
+                                <nav>
+                                    <pagination-controls id="response-list" (pageChange)="getData($event)">
+                                    </pagination-controls>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

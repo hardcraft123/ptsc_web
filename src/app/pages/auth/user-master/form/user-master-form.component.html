@@ -1,0 +1,157 @@
+<div class="col-md-12">
+  <div class="card">
+    <div class="card-header">
+      <strong> User Form </strong>
+    </div>
+    <div class="card-block mt-3">
+      <form class="form-horizontal" [formGroup]="userForm" (ngSubmit)="addOrUpdate(userForm)">
+
+        <div class="form-group row">
+          <label class="col-md-2 form-control-label pl-5 requiredField" for="text-input">Employee Name</label>
+          <div class="col-md-4">
+            <input type="text" formControlName="employee_name" id="text-input" class="form-control"
+              placeholder="Employee Name">
+            <span class="text-danger"
+              [hidden]="!(userForm.controls.employee_name.invalid && (userForm.controls.employee_name.touched || formTouched))">
+              <small>Please enter Employee Name</small>
+            </span>
+            <span class="text-danger" [hidden]="!errors.employee_name"
+              *ngIf="errors && errors.employee_name">{{errors.employee_name[0]}}</span>
+          </div>
+
+          <label class="col-md-2 form-control-label pl-5 requiredField" for="text-input">User Level</label>
+          <div class="col-md-4">
+            <select id="userlevel" formControlName="userlevel" name="userlevel" class="form-control">
+              <option value=""> Select User Level </option>
+              <option [value]="d.id" *ngFor="let d of userLevels">{{d.userlevelsname}}</option>
+            </select>
+            <span class="text-danger"
+              [hidden]="!(userForm.controls.userlevel.invalid && (userForm.controls.userlevel.touched || formTouched))">
+              <small>Please select User Level</small>
+            </span>
+            <span class="text-danger" [hidden]="!errors.userlevel"
+              *ngIf="errors && errors.userlevel">{{errors.userlevel[0]}}</span>
+          </div>
+        </div>
+
+        <div class="form-group row">
+          <label class="col-md-2 form-control-label pl-5 requiredField" for="text-input">Email</label>
+          <div class="col-md-4">
+            <input type="email" formControlName="email_id" id="text-input" class="form-control" placeholder="Email">
+            <span class="text-danger"
+              [hidden]="!(userForm.controls.email_id.invalid && (userForm.controls.email_id.touched || formTouched))">
+              <small>Please enter Email</small>
+            </span>
+            <span class="text-danger" [hidden]="!errors.email_id"
+              *ngIf="errors && errors.email_id">{{errors.email_id[0]}}</span>
+          </div>
+
+          <label class="col-md-2 form-control-label pl-5" for="text-input" [ngClass]="{'requiredField' : id=='new'}">Password {{id!='new' ? '(Enter only to RESET)' : ''}}</label>
+          <div class="col-md-4">
+            <input type="password" formControlName="password" id="text-input" class="form-control"
+              placeholder="Password">
+            <span class="text-danger"
+              [hidden]="!(userForm.controls.password.invalid && (userForm.controls.password.touched || formTouched))">
+              <small>Please enter Password</small>
+            </span>
+            <span class="text-danger" [hidden]="!errors.password"
+              *ngIf="errors && errors.password">{{errors.password[0]}}</span>
+          </div>
+        </div>
+
+        <div class="form-group row">
+          <label class="col-md-2 form-control-label pl-5" for="text-input">Columns to be Visible</label>
+          <div class="col-md-4">
+            <div class="checkbox mt-1">
+              <input type="checkbox" id="checkbox_dashboard" [(ngModel)]="menus.dashboard" [ngModelOptions]="{standalone: true}">
+              <label for="checkbox_dashboard"><span>Dashboard</span></label>
+            </div>
+            <div class="checkbox mt-1">
+              <input type="checkbox" id="checkbox1" [(ngModel)]="menus.user_master" [ngModelOptions]="{standalone: true}">
+              <label for="checkbox1"><span>User Master</span></label>
+            </div>
+            <div class="checkbox mt-1">
+              <input type="checkbox" id="checkbox2" [(ngModel)]="menus.customer_master" [ngModelOptions]="{standalone: true}">
+              <label for="checkbox2"><span>Customer Master</span></label>
+            </div>
+            <div class="checkbox mt-1">
+              <input type="checkbox" id="checkbox3" [(ngModel)]="menus.order_master" [ngModelOptions]="{standalone: true}">
+              <label for="checkbox3"><span>Order Master</span></label>
+            </div>
+            <div class="checkbox mt-1">
+              <input type="checkbox" id="checkbox4" [(ngModel)]="menus.challan_list" [ngModelOptions]="{standalone: true}">
+              <label for="checkbox4"><span>Challan List</span></label>
+            </div>
+            <div class="checkbox mt-1">
+              <input type="checkbox" id="checkbox5" [(ngModel)]="menus.outstanding_master" [ngModelOptions]="{standalone: true}">
+              <label for="checkbox5"><span>Outstanding Master</span></label>
+            </div>
+            <div class="checkbox mt-1">
+              <input type="checkbox" id="checkbox6" [(ngModel)]="menus.stock_master" [ngModelOptions]="{standalone: true}">
+              <label for="checkbox6"><span>Stock Master</span></label>
+            </div>
+            <div class="checkbox mt-1">
+              <input type="checkbox" id="checkbox7" [(ngModel)]="menus.upload_stock" [ngModelOptions]="{standalone: true}">
+              <label for="checkbox7"><span>Upload Stock</span></label>
+            </div>
+            <div class="checkbox mt-1">
+              <input type="checkbox" id="checkbox8" [(ngModel)]="menus.option_master" [ngModelOptions]="{standalone: true}">
+              <label for="checkbox8"><span>Option Master</span></label>
+            </div>
+            <div class="checkbox mt-1">
+              <input type="checkbox" id="checkbox9" [(ngModel)]="menus.search_history" [ngModelOptions]="{standalone: true}">
+              <label for="checkbox9"><span>Search History</span></label>
+            </div>
+            <div class="checkbox mt-1">
+              <input type="checkbox" id="checkbox10" [(ngModel)]="menus.search_report" [ngModelOptions]="{standalone: true}">
+              <label for="checkbox10"><span>Search Report</span></label>
+            </div>
+            <div class="checkbox mt-1">
+              <input type="checkbox" id="checkbox11" [(ngModel)]="menus.push_notification" [ngModelOptions]="{standalone: true}">
+              <label for="checkbox11"><span>Push Notification</span></label>
+            </div>
+            <div class="checkbox mt-1">
+              <input type="checkbox" id="checkbox12" [(ngModel)]="menus.search_size" [ngModelOptions]="{standalone: true}">
+              <label for="checkbox12"><span>Search Size</span></label>
+            </div>
+            <div class="checkbox mt-1">
+              <input type="checkbox" id="checkbox13" [(ngModel)]="menus.product_group" [ngModelOptions]="{standalone: true}">
+              <label for="checkbox13"><span>Product Group</span></label>
+            </div>
+            <div class="checkbox mt-1">
+              <input type="checkbox" id="checkbox14" [(ngModel)]="menus.quality_master" [ngModelOptions]="{standalone: true}">
+              <label for="checkbox14"><span>Quality Master</span></label>
+            </div>
+            <div class="checkbox mt-1">
+              <input type="checkbox" id="checkbox15" [(ngModel)]="menus.find_nearestsize" [ngModelOptions]="{standalone: true}">
+              <label for="checkbox15"><span>Find Nearest Size</span></label>
+            </div>
+          </div>
+
+          <label class="col-md-2 form-control-label pl-5 requiredField" for="text-input">Status</label>
+          <div class="col-md-4">
+            <label for="radio2">
+              <input type="radio" formControlName="user_status" value="0"> Active
+            </label> &nbsp;&nbsp;&nbsp;
+            <label for="radio1">
+              <input type="radio" formControlName="user_status" value="1"> In-Active
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group row text-center">
+          <div class="col-md-12">
+            <button type="submit" [disabled]="isProcessing" class="btn btn-success btn-primary">
+              Submit <i class="ft-thumbs-up position-right"></i>
+            </button> &nbsp;&nbsp;&nbsp;
+
+            <button class="btn btn-success" type="button" (click)="cancel()"> Cancel </button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="card-footer">
+
+    </div>
+  </div>
+</div>

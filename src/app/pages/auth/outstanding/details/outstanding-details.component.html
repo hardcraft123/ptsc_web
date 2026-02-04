@@ -1,0 +1,64 @@
+<div class="col-md-12">
+  <div class="card">
+    <div class="card-header">
+      <strong> Outstanding </strong>
+    </div>
+    <div class="card-block p-2" *ngIf="outstandingObj">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="table-responsive mb-20">
+            <h3 align="center">{{outstandingObj.company_name}}</h3>
+            <table class="table table-bordered">
+              <tbody>
+                <tr>
+                  <th class="text-center">Date</th>
+                  <th class="text-center">Vaoucher No</th>
+                  <th class="text-center">Credit Days</th>
+                  <th class="text-center">Due Date</th>
+                  <th class="text-center">Over Dues</th>
+                  <th class="text-center">Amount</th>
+                </tr>
+                <ng-container *ngFor="let value of outstandingObj.oustanding">
+                  <tr style="font-weight: 600" [ngStyle]="{ 'color': value.red === 'YES' ? 'red': 'green' }">
+                    <td>{{value.Date_chall}}</td>
+                    <td>{{value.voucher_no}}</td>
+                    <td>{{value.credit_days}}</td>
+                    <td>{{value.due_date}}</td>
+                    <td>{{value.days}}</td>
+                    <td>{{value.balance}}</td>
+                  </tr>
+                </ng-container>
+                <tr>
+                  <td colspan="5" class="text-right">
+                    <b>Total</b>
+                  </td>
+                  <td>
+                    <b>{{outstandingObj.total}}</b>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 align="center"> Summary Total</h3>
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th class="text-center">Monthly</th>
+                <th class="text-center">Due</th>
+                <th class="text-center">Not Due</th>
+                <th class="text-center">Total</th>
+              </tr>
+              <tr *ngFor="let summar of outstandingObj.summary">
+                <td>{{summar.Month}}</td>
+                <td style="color:red">{{summar.Due}}</td>
+                <td style="color:green">{{summar.Notdue}}</td>
+                <td>{{summar.Total_summ}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

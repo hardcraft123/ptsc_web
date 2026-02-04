@@ -1,0 +1,141 @@
+<section id="configuration">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-12">
+                            <span class="card-title font-medium-3">Outstanding</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body collapse show">
+                    
+                    <div class="card-block card-dashboard" style="overflow-x: scroll;">
+                        <table class="table table-bordered default-ordering">
+                            <thead>
+                                <tr>
+                                    <th style="width: 80px">Action</th>
+                                    <th>
+                                        <a (click)="sort('date')">Date
+                                            <span *ngIf="key =='date'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('customer_name')">Customer Name
+                                            <span *ngIf="key =='customer_name'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('mobile')">Mobile
+                                            <span *ngIf="key =='mobile'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('voucher_type')">Voucher Type
+                                            <span *ngIf="key =='voucher_type'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('total_amount')">Total Amount
+                                            <span *ngIf="key =='total_amount'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('part_paid')">Part Paid
+                                            <span *ngIf="key =='part_paid'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('balance')">Balance
+                                            <span *ngIf="key =='balance'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                </tr>
+                                <tr class="searchRow">
+                                    <th>
+                                        <a class="primary p-0" data-original-title="" title="Search"
+                                            (click)="getData()">
+                                            <i class="fa fa-search font-medium-1 mr-1"></i>
+                                        </a> &nbsp;&nbsp;
+                                        <a class="danger p-0" data-original-title="" title="Clear" (click)="getReset()">
+                                            <i class="fa fa-remove font-medium-1 mr-1"></i>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.date" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.customer_name" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.mobile" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.voucher_type" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.total_amount" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.part_paid" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.balance" (keyup)="getData()">
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let d of itemArray |  paginate: {
+                                                              itemsPerPage: paginationData.per_page,
+                                                              currentPage: paginationData.current_page,
+                                                              totalItems: paginationData.total,
+                                                              id: 'response-list'
+                                                      }">
+                                    <td>
+                                        <a class="warning p-0" data-original-title="" title="View Details"
+                                            [routerLink]="['/auth/outstanding/details/'+d.id]">
+                                            <i class="fa fa-eye font-medium-1 mr-2"></i>
+                                        </a>
+                                    </td>
+                                    <td>{{d.date | dateTimePipe : 'YYYY-MM-DD' : 'DD-MM-YYYY'}}</td>
+                                    <td>{{d.customer_name}}</td>
+                                    <td>{{d.mobile}}</td>
+                                    <td>{{d.voucher_type}}</td>
+                                    <td>{{d.total_amount}}</td>
+                                    <td>{{d.part_paid}}</td>
+                                    <td>{{d.balance}}</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>Action</th>
+                                    <th>Date</th>
+                                    <th>Customer Name</th>
+                                    <th>Mobile</th>
+                                    <th>Voucher Type</th>
+                                    <th>Total Amount</th>
+                                    <th>Part Paid</th>
+                                    <th>Balance</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <div>
+                            <div class="row pull-left col-md-6 col-sm-12">
+                                Showing {{paginationData.from}} to {{paginationData.to}} of {{paginationData.total}}
+                                Entries
+                            </div>
+
+                            <div class="row pull-right col-md-6 col-sm-12">
+                                <nav>
+                                    <pagination-controls id="response-list" (pageChange)="getData($event)">
+                                    </pagination-controls>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

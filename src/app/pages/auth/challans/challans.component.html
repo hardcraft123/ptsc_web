@@ -1,0 +1,44 @@
+<div class="outstanding-wrapper">
+    <p class="orders-note">
+        Only Last 30 days transaction will be displayed. To track delivery status of the challan.
+  </p>
+ 
+<table class="outstanding-table">
+    <thead>
+      <tr>
+       
+        <th>Action</th>        
+        <th>Date</th>
+        <th>Challan No</th>
+        <th>Delivery At</th>
+        <th>Status</th>        
+             
+        </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let challan of challans">
+        
+            <td>
+            <a class="success p-0" data-original-title="" title="Edit"
+                [routerLink]="['/auth/challan-details/'+challan.id]" >
+                <i class="fa fa-edit font-medium-1 mr-1"></i>
+            </a>
+              &nbsp;<a target="_blank" href="{{ challan.pdf_url }}"><i class="fa fa-download"></i></a></td>
+        <td> {{ challan.date | date:'dd-MM-yyyy HH:mm:ss' }}</td>
+        <td> {{ challan.challan_no }}</td>
+        <td> {{ challan.delivery_at }}</td>
+      
+        <td><span [class.pending]="challan.status === 'PENDING'" 
+              [class.delivered]="challan.status === 'DELIVERED'">
+          {{ challan.status }}
+        </span></td>
+        
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+
+

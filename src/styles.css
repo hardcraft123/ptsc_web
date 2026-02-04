@@ -1,0 +1,52 @@
+/* You can add global styles to this file, and also import other style files */
+.table th, .table td {
+    padding: 0.5rem;
+}
+
+
+body {
+    font-size: 0.75rem !important;
+}
+
+.card-block table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.card-block table tr th > input {
+    width: 100%;
+}
+
+.table {
+    color: black !important;
+}
+
+.form-group.row {
+    float: left;
+    width: 100%;
+}
+
+.w100 {
+    width: 100%;
+}
+
+.requiredField:after {
+    color: #fd3f3f;
+    content: "*";
+    position: absolute;
+    font-size: 18px;
+}
+
+
+.activerow-color{
+    color: green;
+}
+.inactiverow-color{
+    color: red;
+}
+.activerow-bg{
+    background: green;
+}
+.inactiverow-bg{
+    background: red;
+}

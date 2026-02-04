@@ -1,0 +1,9 @@
+
+{
+  "/apis": {
+    "target": "https://admin.paptechsales.com",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

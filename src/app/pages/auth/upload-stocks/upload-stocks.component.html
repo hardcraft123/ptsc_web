@@ -1,0 +1,54 @@
+<section id="configuration">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-12">
+                            <span class="card-title font-medium-3">Upload Stocks <span *ngIf="last_uploaded">(Last uploaded on : {{last_uploaded | date:'dd/MM/YYYY hh:mm a' }})</span></span>
+                            <p class="font-small-3" style="text-align: right;color: blue;cursor: pointer; margin-bottom: 2px; float:right;" (click)="downloadSampleExcel()">Download Sample Excel</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body collapse show">
+                    <div class="card-block card-dashboard" style="overflow-x: scroll;">
+                        <form class="form-horizontal">
+                            <div class="form-group row">
+                                <label class="col-md-2 form-control-label requiredField" for="text-input">File: </label>
+                                <div class="col-md-4">
+                                    <input id="upload_file" type="file"
+                                        accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                                        class="form-control-file" (change)="selectExcel($event);">
+                                    <p class="mt-2 font-small-3"><b>Note :</b> Please select .xlsx or .xls</p>
+                                    <span class="text-danger" *ngIf="onUploadClick && fileToUpload == null">Please select file</span>
+                                </div>
+
+                                <ng-container *ngIf="userLevel === '1'">
+                                    <label class="col-md-2 form-control-label requiredField" for="text-input">Vendor: </label>
+                                    <div class="col-md-4">
+                                        <select id="vendor_id" [(ngModel)]="vendorId" class="form-control" [ngModelOptions]="{standalone: true}">
+                                            <option value=""> Select Vendor </option>
+                                            <option [value]="d.id" *ngFor="let d of allVendors">{{d.employee_name}}</option>
+                                        </select>
+                                        <span class="text-danger" *ngIf="onUploadClick && vendorId == null">Please select vendor</span>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </form>
+                        <ng-container *ngIf="rowErroObj">
+                            <p class="text-danger" style="margin: 0; float: left; width: 100%;">Error at row {{rowErroObj.rowIndex}}</p>
+                            <ul style="float: left; width: 100%;">
+                                <li *ngFor="let error of rowErroObj.errorsArray" class="text-danger">
+                                    {{error}}
+                                </li>
+                            </ul>
+                        </ng-container>
+                        <button type="submit" [disabled]='uploading' class="btn btn-success btn-primary"  (click)="upload()">
+                            Upload <i class="ft-thumbs-up position-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

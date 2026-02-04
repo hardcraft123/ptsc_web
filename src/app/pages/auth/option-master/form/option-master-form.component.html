@@ -1,0 +1,62 @@
+<div class="col-md-12">
+  <div class="card">
+    <div class="card-header">
+      <strong> Option Form </strong>
+    </div>
+    <div class="card-block mt-3">
+      <form class="form-horizontal" [formGroup]="userForm" (ngSubmit)="addOrUpdate(userForm)">
+
+        <div class="form-group row">
+          <label class="col-md-2 form-control-label pl-5" for="text-input">Option</label>
+          <div class="col-md-4">
+            <input type="text" formControlName="option" id="text-input" class="form-control" placeholder="Option"
+              disabled>
+          </div>
+        </div>
+
+        <div class="form-group row">
+          <label class="col-md-2 form-control-label pl-5 requiredField" for="text-input">Detail</label>
+          <div class="col-md-4">
+            <input type="text" formControlName="detail" id="text-input" class="form-control" placeholder="Detail">
+          </div>
+
+          <label class="col-md-2 form-control-label pl-5 requiredField" for="text-input">Value</label>
+          <div class="col-md-4">
+
+            <ng-container
+              *ngIf="userForm.controls.option.value == 'admin_show_stocks_from' || userForm.controls.option.value == 'mobile_show_stocks_from' else inputCtrl">
+              <div class="checkbox float-left">
+                <input type="checkbox" id="checkbox1" [(ngModel)]="option1" [ngModelOptions]="{standalone: true}">
+                <label for="checkbox1"><span>PTL</span></label>
+              </div>
+              <div class="checkbox float-left ml-4">
+                <input type="checkbox" id="checkbox2" [(ngModel)]="option2" [ngModelOptions]="{standalone: true}">
+                <label for="checkbox2"><span>Pap Tech - Ahmedabad</span></label>
+              </div>
+              <div class="checkbox float-left ml-4">
+                <input type="checkbox" id="checkbox3" [(ngModel)]="option3" [ngModelOptions]="{standalone: true}">
+                <label for="checkbox3"><span>Parekh</span></label>
+              </div>
+            </ng-container>
+            <ng-template #inputCtrl>
+              <input type="text" formControlName="value" id="text-input" class="form-control" placeholder="Value">
+            </ng-template>
+          </div>
+        </div>
+
+        <div class="form-group row text-center">
+          <div class="col-md-5">
+            <button type="submit" [disabled]="isProcessing" class="btn btn-success btn-primary">
+              Submit <i class="ft-thumbs-up position-right"></i>
+            </button> &nbsp;&nbsp;&nbsp;
+
+            <button class="btn btn-success" type="button" (click)="cancel()"> Cancel </button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="card-footer">
+
+    </div>
+  </div>
+</div>

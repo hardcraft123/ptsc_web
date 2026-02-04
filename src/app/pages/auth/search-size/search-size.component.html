@@ -1,0 +1,221 @@
+<section id="configuration">
+    <div *ngIf="showLoader" id="loading">
+        <div class="loader"></div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-12">
+                            <span class="card-title font-medium-3">Search Size</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body collapse show">
+
+                    <div class="row">
+                        <div class="col-12">
+                            <input type="text" id="text-input" class="form-control float-left" placeholder="Length"
+                                [(ngModel)]="length" style="width: 100px;">
+                            <input type="text" id="text-input" class="form-control ml-2 float-left" placeholder="Width"
+                                [(ngModel)]="width" style="width: 100px;">
+                            <input type="text" id="text-input" class="form-control ml-2 float-left" placeholder="GSM"
+                                [(ngModel)]="gsm" style="width: 100px;">
+                            <input type="text" id="text-input" class="form-control ml-2 float-left"
+                                placeholder="Quality" [(ngModel)]="quality" style="width: 100px;">
+                            <select class="form-control ml-2 float-left" [(ngModel)]="group_name" style="width: 150px;">
+                                <option value=""> Select Group </option>
+                                <option [value]="d.group_name" *ngFor="let d of productGroups">{{d.group_name}}</option>
+                            </select>
+                            <select class="form-control ml-2 float-left" [(ngModel)]="company" style="width: 150px;">
+                                <option value=""> Select Company </option>
+                                <option [value]="company.id" *ngFor="let company of companies">{{company.label}}</option>
+                            </select>
+                            <button type="button" class="btn btn-success btn-primary btn-min-width ml-2 px-1"
+                                (click)="searchSize()">Search</button>
+                            <button type="button" class="btn btn-success btn-primary btn-min-width ml-2 px-1"
+                                (click)="reverse()">Reverse Grain</button>
+                        </div>
+                    </div>
+                    <!-- <div class="row">
+                        <div class="col-12">
+                            Search Result for : {{this.length}} X {{this.width}} | {{this.gsm}} | {{this.group_name}}
+                        </div>
+                    </div> -->
+
+
+                    <div class="card-block card-dashboard mt-3" style="overflow-x: scroll;">
+                        <table class="table table-bordered default-ordering">
+                            <thead>
+                                <tr>
+                                    <th>Company</th>
+                                    <th>Group</th>
+                                    <th>Quality</th>
+                                    <th>GSM</th>
+                                    <th>Size_in_INCH</th>
+                                    <th>Sheet Bundle</th>
+                                    <th>Total Sheet</th>
+                                    <th>Godown</th>
+                                    <th>Total UPS</th>
+                                    <th>Utilization</th>
+                                </tr>
+                                <tr class="searchRow">
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.company" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.product_group"
+                                            (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.quality" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.gsm" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.Size_INCH" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.bundle" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.total_sheet" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.gwd" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.total_ups" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.utiliz" (keyup)="getData()">
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let d of itemArray">
+                                    <td>{{d.company}}</td>
+                                    <td>{{d.product_group}}</td>
+                                    <td>{{d.quality}}</td>
+                                    <td>{{d.gsm}}</td>
+                                    <td>{{d.Size_INCH}}</td>
+                                    <td>{{d.bundle}}</td>
+                                    <td>{{d.total_sheet}}</td>
+                                    <td>{{d.gwd}}</td>
+                                    <td>{{d.total_ups}}</td>
+                                    <td>{{d.utiliz}}</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>Company</th>
+                                    <th>Group</th>
+                                    <th>Quality</th>
+                                    <th>GSM</th>
+                                    <th>Size_in_INCH</th>
+                                    <th>Sheet Bundle</th>
+                                    <th>Total Sheet</th>
+                                    <th>Godown</th>
+                                    <th>Total UPS</th>
+                                    <th>Utilization</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+
+                    <p class="text-center font-medium-3 pt-3">REEL TO SHEET SIZES CONVERSION</p>
+                    <div class="card-block card-dashboard mt-3" style="overflow-x: scroll;">
+                        <table class="table table-bordered default-ordering">
+                            <thead>
+                                <tr>
+                                    <th>Company</th>
+                                    <th>Group</th>
+                                    <th>Quality</th>
+                                    <th>GSM</th>
+                                    <th>Size_in_INCH</th>
+                                    <!-- <th>100 Sheet Weight</th>
+                                    <th>Sheet Bundle</th> -->
+                                    <th>Total Sheet</th>
+                                    <th>Total UPS</th>
+                                    <th>Utilization</th>
+                                </tr>
+                                <tr class="searchRow">
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search_reel.company"
+                                            (keyup)="getDataReel()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search_reel.product_group"
+                                            (keyup)="getDataReel()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search_reel.quality"
+                                            (keyup)="getDataReel()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search_reel.gsm"
+                                            (keyup)="getDataReel()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search_reel.Size_INCH"
+                                            (keyup)="getDataReel()">
+                                    </th>
+                                    <!-- <th>
+                                        <input type="text" name="" [(ngModel)]="search_reel.sheet_weight"
+                                            (keyup)="getDataReel()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search_reel.bundle" (keyup)="getDataReel()">
+                                    </th> -->
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search_reel.total_sheet"
+                                            (keyup)="getDataReel()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search_reel.total_ups"
+                                            (keyup)="getDataReel()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search_reel.utilization"
+                                            (keyup)="getDataReel()">
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let d of itemArrayReel">
+                                    <td>{{d.company}}</td>
+                                    <td>{{d.product_group}}</td>
+                                    <td>{{d.quality}}</td>
+                                    <td>{{d.gsm}}</td>
+                                    <td>{{d.Size_INCH}}</td>
+                                    <!-- <td>{{d.sheet_weight}}</td>
+                                    <td>{{d.bundle}}</td> -->
+                                    <td>{{d.total_sheet}}</td>
+                                    <td>{{d.total_ups}}</td>
+                                    <td>{{d.utilization}}</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>Company</th>
+                                    <th>Group</th>
+                                    <th>Quality</th>
+                                    <th>GSM</th>
+                                    <th>Size_in_INCH</th>
+                                    <!-- <th>100 Sheet Weight</th>
+                                    <th>Sheet Bundle</th> -->
+                                    <th>Total Sheet</th>
+                                    <th>Total UPS</th>
+                                    <th>Utilization</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

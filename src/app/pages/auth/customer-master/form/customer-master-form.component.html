@@ -1,0 +1,256 @@
+<div class="col-md-12">
+  <div class="card">
+    <div class="card-header">
+      <strong> Customer Form </strong>
+    </div>
+    <div class="card-block mt-3">
+      <form class="form-horizontal" [formGroup]="userForm" (ngSubmit)="addOrUpdate(userForm)">
+
+        <div class="form-group row">
+          <label class="col-md-2 form-control-label pl-4 requiredField" for="text-input">Company Name</label>
+          <div class="col-md-4">
+            <input type="text" formControlName="company_name" id="text-input" class="form-control"
+              placeholder="Company Name">
+            <span class="text-danger"
+              [hidden]="!(userForm.controls.company_name.invalid && (userForm.controls.company_name.touched || formTouched))">
+              <small>Please enter Company Name</small>
+            </span>
+            <span class="text-danger" [hidden]="!errors.company_name"
+              *ngIf="errors && errors.company_name">{{errors.company_name[0]}}</span>
+          </div>
+
+          <label class="col-md-2 form-control-label pl-4" for="text-input">Client Name</label>
+          <div class="col-md-4">
+            <input type="text" formControlName="client_name" id="text-input" class="form-control"
+              placeholder="Client Name">
+            <span class="text-danger"
+              [hidden]="!(userForm.controls.client_name.invalid && (userForm.controls.client_name.touched || formTouched))">
+              <small>Please enter Client Name</small>
+            </span>
+            <span class="text-danger" [hidden]="!errors.client_name"
+              *ngIf="errors && errors.client_name">{{errors.client_name[0]}}</span>
+          </div>
+        </div>
+
+        <div class="form-group row">
+          <label class="col-md-2 form-control-label pl-4" for="text-input">Email</label>
+          <div class="col-md-4">
+            <input type="email" formControlName="email" id="text-input" class="form-control" placeholder="Email">
+            <span class="text-danger"
+              [hidden]="!(userForm.controls.email.invalid && (userForm.controls.email.touched || formTouched))">
+              <small>Please enter Email</small>
+            </span>
+            <span class="text-danger" [hidden]="!errors.email" *ngIf="errors && errors.email">{{errors.email[0]}}</span>
+          </div>
+
+          <label class="col-md-2 form-control-label pl-4" for="text-input">Mobile</label>
+          <div class="col-md-4">
+            <input type="number" formControlName="mobile" id="text-input" class="form-control" placeholder="mobile">
+            <span class="text-danger"
+              [hidden]="!(userForm.controls.mobile.invalid && (userForm.controls.mobile.touched || formTouched))">
+              <small>Please enter Email</small>
+            </span>
+            <span class="text-danger" [hidden]="!errors.mobile"
+              *ngIf="errors && errors.mobile">{{errors.mobile[0]}}</span>
+          </div>
+        </div>
+
+        <div class="form-group row">
+          <label class="col-md-2 form-control-label pl-4" for="text-input">Password {{id!='new' ? '(Enter only to
+            RESET)' : ''}}</label>
+          <div class="col-md-4">
+            <input type="password" formControlName="password" id="text-input" class="form-control"
+              placeholder="Password">
+            <span class="text-danger"
+              [hidden]="!(userForm.controls.password.invalid && (userForm.controls.password.touched || formTouched))">
+              <small>Please enter Password</small>
+            </span>
+            <span class="text-danger" [hidden]="!errors.password"
+              *ngIf="errors && errors.password">{{errors.password[0]}}</span>
+          </div>
+          <label class="col-md-2 form-control-label pl-4" for="text-input">Max allowed devices </label>
+          <div class="col-md-4">
+            <input type="number" formControlName="max_allowed_devices" id="text-input" class="form-control"
+              placeholder="Max allowed devices">
+            <span class="text-danger"
+              [hidden]="!(userForm.controls.max_allowed_devices.invalid && (userForm.controls.max_allowed_devices.touched || formTouched))">
+              <small>Please enter Max allowed devices</small>
+            </span>
+            <span class="text-danger" [hidden]="!errors.max_allowed_devices"
+              *ngIf="errors && errors.max_allowed_devices">{{errors.max_allowed_devices[0]}}</span>
+          </div>
+        </div>
+
+        <div class="form-group row">
+          <label class="col-md-2 form-control-label pl-4" for="text-input">Status</label>
+          <div class="col-md-4">
+            <label for="radio2">
+              <input type="radio" formControlName="active" value="1"> Active
+            </label> &nbsp;&nbsp;&nbsp;
+            <label for="radio1">
+              <input type="radio" formControlName="active" value="0"> In-Active
+            </label>
+          </div>
+
+          <label class="col-md-2 form-control-label pl-4" for="text-input">Stock Status</label>
+          <div class="col-md-4">
+            <label for="radio2">
+              <input type="radio" formControlName="stock_active" value="0"> Active
+            </label> &nbsp;&nbsp;&nbsp;
+            <label for="radio1">
+              <input type="radio" formControlName="stock_active" value="1"> In-Active
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group row">
+          <label class="col-md-2 form-control-label pl-4" for="text-input">Sheet Columns to be Visible</label>
+          <div class="col-md-4">
+            <div class="checkbox">
+              <input type="checkbox" id="checkbox1" formControlName="quality">
+              <label for="checkbox1"><span>Quality</span></label>
+            </div>
+            <div class="checkbox">
+              <input type="checkbox" id="checkbox2" formControlName="gsm">
+              <label for="checkbox2"><span>GSM</span></label>
+            </div>
+            <div class="checkbox">
+              <input type="checkbox" id="checkbox3" formControlName="size_inch">
+              <label for="checkbox3"><span>Size in Inch</span></label>
+            </div>
+            <div class="checkbox">
+              <input type="checkbox" id="checkbox4" formControlName="total_ups">
+              <label for="checkbox4"><span>Total No. of UPS</span></label>
+            </div>
+            <div class="checkbox">
+              <input type="checkbox" id="checkbox5" formControlName="utilization">
+              <label for="checkbox5"><span>Utilization</span></label>
+            </div>
+            <div class="checkbox">
+              <input type="checkbox" id="checkbox6" formControlName="sheet_weight">
+              <label for="checkbox6"><span>100 Sheet Weight</span></label>
+            </div>
+            <div class="checkbox">
+              <input type="checkbox" id="checkbox7" formControlName="bundle">
+              <label for="checkbox7"><span>Per Bundle No. of Sheet</span></label>
+            </div>
+            <div class="checkbox">
+              <input type="checkbox" id="checkbox8" formControlName="total_sheet">
+              <label for="checkbox8"><span>Total Sheet</span></label>
+            </div>
+            <div class="checkbox">
+              <input type="checkbox" id="checkbox9" formControlName="gwd">
+              <label for="checkbox9"><span>Godown</span></label>
+            </div>
+          </div>
+
+
+          <label class="col-md-2 form-control-label pl-4" for="text-input">Reel Columns to be Visible</label>
+          <div class="col-md-4">
+            <div class="checkbox">
+              <input type="checkbox" id="reel_checkbox1" formControlName="reel_quality">
+              <label for="reel_checkbox1"><span>Quality</span></label>
+            </div>
+            <div class="checkbox">
+              <input type="checkbox" id="reel_checkbox2" formControlName="reel_gsm">
+              <label for="reel_checkbox2"><span>GSM</span></label>
+            </div>
+            <div class="checkbox">
+              <input type="checkbox" id="reel_checkbox3" formControlName="reel_size_inch">
+              <label for="reel_checkbox3"><span>Size in Inch</span></label>
+            </div>
+            <div class="checkbox">
+              <input type="checkbox" id="reel_checkbox4" formControlName="reel_total_ups">
+              <label for="reel_checkbox4"><span>Total No. of UPS</span></label>
+            </div>
+            <div class="checkbox">
+              <input type="checkbox" id="reel_checkbox5" formControlName="reel_utilization">
+              <label for="reel_checkbox5"><span>Utilization</span></label>
+            </div>
+            <div class="checkbox">
+              <input type="checkbox" id="reel_checkbox6" formControlName="reel_sheet_weight">
+              <label for="reel_checkbox6"><span>100 Sheet Weight</span></label>
+            </div>
+            <div class="checkbox">
+              <input type="checkbox" id="reel_checkbox7" formControlName="reel_bundle">
+              <label for="reel_checkbox7"><span>Per Bundle No. of Sheet</span></label>
+            </div>
+            <div class="checkbox">
+              <input type="checkbox" id="reel_checkbox8" formControlName="reel_total_sheet">
+              <label for="reel_checkbox8"><span>Total Sheet</span></label>
+            </div>
+            <div class="checkbox">
+              <input type="checkbox" id="reel_checkbox9" formControlName="reel_gwd">
+              <label for="reel_checkbox9"><span>Godown</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group row">
+          <label class="col-md-2 form-control-label pl-4 requiredField" for="text-input">Company</label>
+          <div class="col-md-4">
+            <div class="checkbox">
+              <input type="checkbox" id="checkboxPTL" [(ngModel)]="option1" [ngModelOptions]="{standalone: true}">
+              <label for="checkboxPTL"><span>PTL</span></label>
+            </div>
+            <div class="checkbox">
+              <input type="checkbox" id="checkboxPaperHub" [(ngModel)]="option2" [ngModelOptions]="{standalone: true}">
+              <label for="checkboxPaperHub"><span>Pap Tech - Ahmedabad</span></label>
+            </div>
+            <div class="checkbox">
+              <input type="checkbox" id="checkboxPapTech" [(ngModel)]="option3" [ngModelOptions]="{standalone: true}">
+              <label for="checkboxPapTech"><span>Pap Tech</span></label>
+            </div>
+            <div class="checkbox">
+              <input type="checkbox" id="checkboxParekh" [(ngModel)]="option4" [ngModelOptions]="{standalone: true}">
+              <label for="checkboxParekh"><span>Parekh</span></label>
+            </div>
+          </div>
+          
+          
+          <label class="col-md-2 form-control-label pl-4" for="text-input">Product Group</label>
+          <div class="col-md-4">
+            <div *ngFor="let product of listProducts; let i = index;" class="checkbox">
+              <input type="checkbox" [id]="'checkboxGroup'+i" [(ngModel)]="productsCheckboxValues[i]" [ngModelOptions]="{standalone: true}">
+              <label [for]="'checkboxGroup'+i"><span>{{product.group_name}}</span></label>
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-group row">
+          <label class="col-md-2 form-control-label pl-4" for="text-input">Qualities</label>
+          <div class="col-md-10">
+            <ng-select [items]="qualities"
+                        placeholder="Select qualities"
+                        bindLabel="name"
+                        bindValue="id"
+                        [multiple]="true"
+                        [(ngModel)]="selectedQualities"
+                        [ngModelOptions]="{standalone: true}">
+                <ng-template ng-header-tmp>
+                  <div>
+                    <button type="button" class="btn btn-link" (click)="selectAll()">Select All</button>
+                    <button type="button" class="btn btn-link" (click)="clearAll()">Clear All</button>
+                  </div>
+                </ng-template>
+              </ng-select>
+          </div>
+        </div>
+
+
+        <div class="form-group row text-center">
+          <div class="col-md-5">
+            <button type="submit" [disabled]="isProcessing" class="btn btn-success btn-primary">
+              Submit <i class="ft-thumbs-up position-right"></i>
+            </button> &nbsp;&nbsp;&nbsp;
+
+            <button class="btn btn-success" type="button" (click)="cancel()"> Cancel </button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="card-footer">
+
+    </div>
+  </div>
+</div>

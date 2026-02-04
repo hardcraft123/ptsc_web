@@ -1,0 +1,60 @@
+<div class="col-md-12">
+  <div class="card">
+    <div class="card-header">
+      <strong> Product Group </strong>
+    </div>
+    <div class="card-block mt-3">
+      <form class="form-horizontal" [formGroup]="userForm" (ngSubmit)="addOrUpdate(userForm)">
+
+        <div class="form-group row">
+          <label class="col-md-2 form-control-label pl-5 requiredField" for="text-input">Product Group Name</label>
+          <div class="col-md-4">
+            <input type="text" formControlName="group_name" id="text-input" class="form-control"
+              placeholder="Product Group Name">
+            <span class="text-danger"
+              [hidden]="!(userForm.controls.group_name.invalid && (userForm.controls.group_name.touched || formTouched))">
+              <small>Please enter Product Group Name</small>
+            </span>
+            <span class="text-danger" [hidden]="!errors.group_name"
+              *ngIf="errors && errors.group_name">{{errors.group_name[0]}}</span>
+          </div>
+          <label class="col-md-2 form-control-label pl-5" for="text-input">Reel Search ?</label>
+          <div class="col-md-4">
+            <label for="radio2">
+              <input type="radio" formControlName="is_reel" value="Yes"> Yes
+            </label> &nbsp;&nbsp;&nbsp;
+            <label for="radio1">
+              <input type="radio" formControlName="is_reel" value="No"> No
+            </label>
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-md-2 form-control-label pl-5 requiredField" for="text-input">Package Mode</label>
+          <div class="col-md-4">
+            <input type="number" formControlName="pkg_mode" id="text-input" class="form-control"
+              placeholder="Package Mode">
+            <span class="text-danger"
+              [hidden]="!(userForm.controls.pkg_mode.invalid && (userForm.controls.pkg_mode.touched || formTouched))">
+              <small>Please enter Package Mode</small>
+            </span>
+            <span class="text-danger" [hidden]="!errors.pkg_mode"
+              *ngIf="errors && errors.pkg_mode">{{errors.pkg_mode[0]}}</span>
+          </div>
+        </div>
+
+        <div class="form-group row text-center">
+          <div class="col-md-5">
+            <button type="submit" [disabled]="isProcessing" class="btn btn-success btn-primary">
+              Submit <i class="ft-thumbs-up position-right"></i>
+            </button> &nbsp;&nbsp;&nbsp;
+
+            <button class="btn btn-success" type="button" (click)="cancel()"> Cancel </button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="card-footer">
+
+    </div>
+  </div>
+</div>

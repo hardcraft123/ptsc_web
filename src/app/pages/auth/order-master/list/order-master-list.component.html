@@ -1,0 +1,246 @@
+<section id="configuration">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-12">
+                            <span class="card-title font-medium-3">Order Master</span>
+                            <button type="button" *ngIf="isEnabled()"
+                                class="btn btn-outline-blue btn-primary btn-min-width ml-2" (click)="createChallan()">
+                                <i class="fa fa-plus"></i> Create Challan
+                            </button>
+                            <div class="chart-info" style="float: right; margin-top: 10px;">
+                                <span class="activerow-bg d-inline-block rounded-circle mr-1"
+                                    style="width:15px; height:15px;"></span>
+                                <span>Delivered</span>
+                                <span class="inactiverow-bg d-inline-block rounded-circle mr-1 ml-2"
+                                    style="width:15px; height:15px;"></span>
+                                <span>Pending</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body collapse show">
+
+                    <div class="card-block card-dashboard" style="overflow-x: scroll;">
+                        <table class="table table-bordered default-ordering">
+                            <thead>
+                                <tr>
+                                    <th style="width: 80px">Action</th>
+                                    <th>
+                                        <a (click)="sort('id')">Order Number
+                                            <span *ngIf="key =='id'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('group_id')">Group ID
+                                            <span *ngIf="key =='group_id'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('date')">Date
+                                            <span *ngIf="key =='date'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('company_name')">Company Name
+                                            <span *ngIf="key =='company_name'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('quality')">Quality
+                                            <span *ngIf="key =='quality'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('size_inch_length')">Size Inch Length
+                                            <span *ngIf="key =='size_inch_length'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('size_inch_width')">Size Inch Width
+                                            <span *ngIf="key =='size_inch_width'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('gsm')">GSM
+                                            <span *ngIf="key =='gsm'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('qty')">No of Sheets
+                                            <span *ngIf="key =='qty'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('delivery_at')">Delivery
+                                            <span *ngIf="key =='delivery_at'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('status')">Status
+                                            <span *ngIf="key =='status'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('challan_number')">Challan Number
+                                            <span *ngIf="key =='challan_number'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('gwd')">Godown
+                                            <span *ngIf="key =='gwd'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('company')">Master
+                                            <span *ngIf="key =='company'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('is_reel')">Is Reel ?
+                                            <span *ngIf="key =='is_reel'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                </tr>
+                                <tr class="searchRow">
+                                    <th>
+                                        <a class="primary p-0" data-original-title="" title="Search"
+                                            (click)="getData()">
+                                            <i class="fa fa-search font-medium-1 mr-1"></i>
+                                        </a> &nbsp;&nbsp;
+                                        <a class="danger p-0" data-original-title="" title="Clear" (click)="getReset()">
+                                            <i class="fa fa-remove font-medium-1 mr-1"></i>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.id" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.group_id" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.date" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.company_name"
+                                            (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.quality" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.size_inch_length"
+                                            (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.size_inch_width"
+                                            (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.gsm" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.qty" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.delivery_at" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.status" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.challan_number"
+                                            (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.gwd" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.company" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <select [(ngModel)]="search.is_reel" (change)="getData()">
+                                            <option value=""> All </option>
+                                            <option value="Yes"> Yes </option>
+                                            <option value="No"> No </option>
+                                        </select>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let d of itemArray |  paginate: {
+                                                              itemsPerPage: paginationData.per_page,
+                                                              currentPage: paginationData.current_page,
+                                                              totalItems: paginationData.total,
+                                                              id: 'response-list'
+                                                      }" [class.cancel]="d.status?.toLowerCase() == 'cancel'">
+                                    <td>
+                                        <a class="warning p-0" data-original-title="" title="Edit"
+                                            [routerLink]="['/auth/order-master/form/'+d.id]">
+                                            <i class="fa fa-edit font-medium-1 mr-1"></i>
+                                        </a> &nbsp;&nbsp;
+                                        <input type="checkbox" [(ngModel)]="d.isChecked"
+                                            (ngModelChange)="onSelect($event, d)" *ngIf="isCheckboxVisible(d)">
+                                    </td>
+                                    <td>{{d.id}}</td>
+                                    <td>{{d.group_id}}</td>
+                                    <td>{{d.date | dateTimePipe : 'YYYY-MM-DD HH:mm:ss'}}</td>
+                                    <td>{{d.company_name}}</td>
+                                    <td>{{d.quality}}</td>
+                                    <td>{{d.size_inch_length}}</td>
+                                    <td>{{d.size_inch_width}}</td>
+                                    <td>{{d.gsm}}</td>
+                                    <td>{{d.qty}}</td>
+                                    <td>{{d.delivery_at}}</td>
+                                    <td>{{d.status}}</td>
+                                    <td>{{d.challan_number}}</td>
+                                    <td>{{d.gwd}}</td>
+                                    <td>{{d.company}}</td>
+                                    <td><span *ngIf="d.is_reel == 'Yes' else noReel" class="inactiverow-color"
+                                            style="font-weight: 700 !important;">Yes</span>
+                                        <ng-template #noReel>No</ng-template>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>Action</th>
+                                    <th>Order Number</th>
+                                    <th>Group ID</th>
+                                    <th>Date</th>
+                                    <th>Company Name</th>
+                                    <th>Quality</th>
+                                    <th>Size Inch Length</th>
+                                    <th>Size Inch Width</th>
+                                    <th>GSM</th>
+                                    <th>No of Sheets</th>
+                                    <th>Delivery</th>
+                                    <th>Status</th>
+                                    <th>Challan Number</th>
+                                    <th>Godown</th>
+                                    <th>Master</th>
+                                    <th>Is Reel ?</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <div>
+                            <div class="row pull-left col-md-6 col-sm-12">
+                                Showing {{paginationData.from}} to {{paginationData.to}} of {{paginationData.total}}
+                                Entries
+                            </div>
+
+                            <div class="row pull-right col-md-6 col-sm-12">
+                                <nav>
+                                    <pagination-controls id="response-list" (pageChange)="getData($event)">
+                                    </pagination-controls>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,166 @@
+<div class="form-wrapper">
+  <div>
+    <h2 class="form-title">Find Nearest Sizes</h2>
+
+    <div class="radio-group">
+      <label>
+        <input type="radio" name="unit" [(ngModel)]="unit" value="inches" />
+        Size in Inches
+      </label>
+      <label>
+        <input type="radio" name="unit" [(ngModel)]="unit" value="cms" /> Size
+        in CMS
+      </label>
+    </div>
+
+    <!-- <div class="form-group">
+    <label for="productGroup">Select Product Group</label>
+    <select id="productGroup" [(ngModel)]="form.productGroup" name="productGroup">
+      <option value="GREY BACK">GREY BACK</option>
+    </select>
+  </div> -->
+    <!-- Trigger -->
+    <div class="form-group">
+      <label>Select Product Group</label>
+      <div class="product-group-display" (click)="openDialog()">
+        {{ form.productGroup || "Choose Product Group" }}
+      </div>
+    </div>
+
+    <!-- Popup Dialog -->
+    <div class="popup-backdrop" *ngIf="showDialog">
+      <div class="popup-dialog">
+        <h3>Select Product Group</h3>
+        <ul class="popup-list">
+          <li *ngFor="let group of productGroups" (click)="selectGroup(group)">
+            <label
+              class="radio-label"
+              [class.selected]="group === tempSelectedGroup"
+            >
+              <input
+                type="radio"
+                name="productGroup"
+                [checked]="group === tempSelectedGroup"
+              />
+              <span class="radio-text" style="width: 80%">{{ group }}</span>
+            </label>
+          </li>
+        </ul>
+        <div class="popup-actions">
+          <button class="cancel-btn" (click)="closeDialog()">CANCEL</button>
+          <button class="ok-btn" (click)="confirmSelection()">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Dialog -->
+    <!-- <div class="dialog-backdrop" *ngIf="showDialog">
+  <div class="dialog">
+    <h3>Select Product Group</h3>
+    <ul>
+      <li *ngFor="let group of productGroups"
+          [class.selected]="group === tempSelectedGroup"
+          (click)="selectGroup(group)">
+        {{ group }}
+      </li>
+    </ul>
+    <div class="dialog-actions">
+      <button (click)="closeDialog()">Cancel</button>
+      <button (click)="confirmSelection()">OK</button>
+    </div>
+  </div>
+</div> -->
+
+    <div class="form-group dimension-group">
+      <!-- <label>Length X Width</label> -->
+      <!-- <div class="dimension-inputs">
+      <input type="number" placeholder="Length" [(ngModel)]="form.length" name="length" />
+      <span class="separator">X</span>
+      <input type="number" placeholder="Width" [(ngModel)]="form.width" name="width" />
+    </div> -->
+    </div>
+    <div
+      style="
+        display: inline-flex;
+        justify-content: space-between;
+        width: 100%;
+        align-items: center;
+      "
+    >
+      <div class="form-group" style="width: 46%">
+        <label for="length">Length</label>
+        <input
+          type="number"
+          id="length"
+          [(ngModel)]="form.length"
+          name="length"
+        />
+      </div>
+      <span class="separator">X</span>
+
+      <div class="form-group" style="width: 46%">
+        <label for="width">Width</label>
+        <input type="number" id="width" [(ngModel)]="form.width" name="width" />
+      </div>
+    </div>
+    <div
+      style="display: inline-flex; justify-content: space-between; width: 100%"
+    >
+      <div class="form-group" style="width: 46%">
+        <label for="gsm">GSM</label>
+        <input type="number" id="gsm" [(ngModel)]="form.gsm" name="gsm" />
+      </div>
+
+      <div class="form-group" style="width: 46%">
+        <label for="qty">QTY</label>
+        <input type="number" id="qty" [(ngModel)]="form.qty" name="qty" />
+      </div>
+    </div>
+
+    <button class="search-btn" (click)="searchSizes()">
+      <i class="fa fa-search"></i>
+    </button>
+  </div>
+</div>
+
+<div class="table-wrapper" *ngIf="tableData.length > 0">
+  <h3 class="table-title">READY SHEET SIZES</h3>
+
+  <table class="sheet-table">
+    <thead>
+      <tr>
+        <th>Quality</th>
+        <th>GSM</th>
+        <th>Size in Inch</th>
+        <th>Total No. of UPS</th>
+        <th>Utilization</th>
+        <th>100 Sheet Weight</th>
+        <th>Per Bundle No. of Sheet</th>
+        <th>Total Sheet</th>
+        <th>Godown</th>
+        <th>ETA</th>
+        <th>#</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let sheet of tableData">
+        <td>{{ sheet?.quality }}</td>
+        <td>{{ sheet?.gsm }}</td>
+        <td>{{ sheet?.Size_INCH }}</td>
+        <td>{{ sheet?.total_ups }}</td>
+        <td>{{ sheet?.utilization }}%</td>
+        <td>{{ sheet?.sheet_weight }}</td>
+        <td>{{ sheet?.bundle }}</td>
+        <td>{{ sheet?.total_sheet }}</td>
+        <td>{{ sheet?.gwd }}</td>
+        <td>{{ sheet?.eta }}</td>
+        <td><i class="fa fa-cart-shopping" (click)="addToCart(sheet)"></i></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div style="text-align: center; margin-top: 2%" *ngIf="hasCartItems">
+  <button class="cart-btn" (click)="goToCart()">
+    <i class="fa fa-cart-shopping"></i> GO TO CART
+  </button>
+</div>

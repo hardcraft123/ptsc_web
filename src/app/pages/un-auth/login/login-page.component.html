@@ -1,0 +1,123 @@
+<!--Login Page Starts-->
+<section class="poster-wrapper">
+  <!-- HEADER -->
+  <div class="poster-header">
+    <img [src]="logoUrl" class="poster-logo" />
+    <h1>Paper Ordering Now Simplified!</h1>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="poster-content">
+    <!-- LEFT INFO -->
+    <div class="poster-left">
+      <h2>Redefining Supply Chain of</h2>
+      <h2>Packaging Board for MSMEs</h2>
+
+      <div class="dealer-section">
+        <p class="dealer-title">Authorised Dealer of :</p>
+        <div class="dealer-logos">
+          <img [src]="dealerOne" alt="Dealer One" />
+          <img [src]="dealerTwo" alt="Dealer Two" />
+          <img [src]="dealerThree" alt="Dealer Three" />
+          <img [src]="dealerFour" alt="Dealer Four" />
+        </div>
+      </div>
+
+      <div class="qr-app-section">
+        <div class="qr-app-header">
+          <span class="qr-app-label">QR code to download Mobile App</span>
+        </div>
+        <div class="qr-app-content">
+          <div class="qr-app-item">
+            <p class="qr-platform">Android</p>
+            <img [src]="androidQR" alt="Android QR" />
+          </div>
+          <div class="qr-app-item">
+            <p class="qr-platform">IOS</p>
+            <img [src]="iosQR" alt="IOS QR" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VERTICAL LINE -->
+    <div class="poster-divider"></div>
+
+    <!-- RIGHT LOGIN -->
+    <div class="poster-right">
+      <div class="login-container">
+        <p class="welcome-text">Welcome back, please login to your account.</p>
+        
+        <span class="login-type-label">SELECT LOGIN TYPE:</span>
+        
+        <div class="button-group">
+          <button
+            class="login-btn"
+            [class.active]="loginType === 'client'"
+            (click)="showClientLogin()"
+          >
+            CLIENT LOGIN
+          </button>
+          
+           <button
+            class="login-btn"
+            [class.active]="loginType === 'admin'"
+            (click)="showAdminLogin()"
+          >
+            ADMIN LOGIN
+          </button>
+
+        </div>
+    </div>
+
+
+      <!-- CLIENT QR -->
+      <div class="qr-login" *ngIf="loginType === 'client'">
+      <h3>Scan the QR code for Web Login</h3>
+
+        <div *ngIf="isQrLoading; else qrContent">
+          Generating QR...
+        </div>
+
+        <ng-template #qrContent>
+          <div [innerHTML]="qrSvg"></div>
+        </ng-template>
+
+      </div>
+
+      <!-- <p class="or-text">OR</p> -->
+
+      <!-- ADMIN LOGIN -->
+      <form id="adminLogin" [formGroup]="loginForm" *ngIf="loginType === 'admin'">
+        <div class="form-group">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter Email"
+            formControlName="username"
+          />
+        </div>
+        <div class="form-group">
+          <input
+            type="password"
+            class="form-control"
+            placeholder="Password"
+            formControlName="password"
+          />
+        </div>
+
+        <div class="d-flex justify-content-center flex-sm-row flex-column">
+          <a class="btn btn-success" style="float: right" (click)="onSubmit()"
+            >Login</a
+          >
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="poster-footer">
+    Quick service center at Bhiwandi and Ahmedabad
+  </div>
+</section>
+
+<!--Login Page Ends-->

@@ -1,0 +1,67 @@
+<div class="col-md-12">
+  <div class="card">
+    <div class="card-header">
+      <strong> Push Notification Form </strong>
+    </div>
+    <div class="card-block mt-3">
+      <form class="form-horizontal" [formGroup]="userForm" (ngSubmit)="addOrUpdate(userForm)">
+
+        <div class="form-group row">
+          <label class="col-md-2 form-control-label pl-5" for="text-input">Type</label>
+          <div class="col-md-4">
+            <label for="radio2">
+              <input type="radio" formControlName="type" value="1"> Send Size Notification
+            </label> &nbsp;&nbsp;&nbsp;
+            <label for="radio1">
+              <input type="radio" formControlName="type" value="0"> Send General Notification
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group row" *ngIf="userForm.controls.type.value == 1">
+          <label class="col-md-2 form-control-label pl-5 requiredField" for="text-input">Number of Minutes</label>
+          <div class="col-md-4">
+            <input type="number" formControlName="hours" id="text-input" class="form-control" placeholder="Number of Minutes">
+            <span class="text-danger"
+              [hidden]="!(userForm.controls.hours.invalid && (userForm.controls.hours.touched || formTouched))">
+              <small>Please enter Number of Minutes</small>
+            </span>
+          </div>
+
+          <label class="col-md-2 form-control-label pl-5 requiredField" for="text-input">Utilitzaton UPS %</label>
+          <div class="col-md-4">
+            <input type="number" formControlName="utilisation" id="text-input" class="form-control" placeholder="Utilitzaton UPS %">
+            <span class="text-danger"
+              [hidden]="!(userForm.controls.utilisation.invalid && (userForm.controls.utilisation.touched || formTouched))">
+              <small>Please enter Utilitzaton UPS %</small>
+            </span>
+          </div>
+        </div>
+
+        <div class="form-group row" *ngIf="userForm.controls.type.value == 0">
+          <label class="col-md-2 form-control-label pl-5 requiredField" for="text-input">Message</label>
+          <div class="col-md-10">
+            <input type="text" formControlName="message" id="text-input" class="form-control" placeholder="Message">
+            <span class="text-danger"
+              [hidden]="!(userForm.controls.message.invalid && (userForm.controls.message.touched || formTouched))">
+              <small>Please enter Message</small>
+            </span>
+          </div>
+        </div>
+
+        <div class="form-group row text-center">
+          <div class="col-md-5">
+            <button type="submit" [disabled]="isProcessing" class="btn btn-success btn-primary">
+              Submit <i class="ft-thumbs-up position-right"></i>
+            </button> &nbsp;&nbsp;&nbsp;
+
+            <button class="btn btn-success" type="button" (click)="cancel()"> Cancel </button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="card-footer">
+
+    </div>
+  </div>
+</div>

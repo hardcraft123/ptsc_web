@@ -1,0 +1,121 @@
+<section id="configuration">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-12">
+                            <span class="card-title font-medium-3">Push Notification</span>
+                            <button type="button" class="btn btn-success btn-primary btn-min-width mb-1 ml-2"
+                                [routerLink]="['/auth/push-notification/form']">
+                                <i class="ft-plus"></i> Send Notification
+                            </button>
+                            <button type="button" class="btn btn-success btn-primary btn-min-width mb-1 ml-2"  (click)="getReset()">
+                                <i class="fa fa-remove"></i> Clear Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body collapse show">
+                    
+                    <div class="card-block card-dashboard" style="overflow-x: scroll;">
+                        <table class="table table-bordered default-ordering">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <a (click)="sort('id')">ID
+                                            <span *ngIf="key =='id'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('company_name')">Company Name
+                                            <span *ngIf="key =='company_name'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('mobile')">Mobile
+                                            <span *ngIf="key =='mobile'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('size_in_inch')">Size In Inch
+                                            <span *ngIf="key =='size_in_inch'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('gsm')">GSM
+                                            <span *ngIf="key =='gsm'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('product_group')">Product Group
+                                            <span *ngIf="key =='product_group'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                </tr>
+                                <tr class="searchRow">
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.id" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.company_name" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.mobile" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.size_in_inch" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.gsm" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.product_group" (keyup)="getData()">
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let d of itemArray |  paginate: {
+                                                              itemsPerPage: paginationData.per_page,
+                                                              currentPage: paginationData.current_page,
+                                                              totalItems: paginationData.total,
+                                                              id: 'response-list'
+                                                      }" [ngClass]="{ 'activerow-color' : d.active == 1, 'inactiverow-color' : d.active == 0}">
+                                    <td>{{d.id}}</td>
+                                    <td>{{d.company_name}}</td>
+                                    <td>{{d.mobile}}</td>
+                                    <td>{{d.size_in_inch}}</td>
+                                    <td>{{d.gsm}}</td>
+                                    <td>{{d.product_group}}</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>Client ID</th>
+                                    <th>Company Name</th>
+                                    <th>Mobile</th>
+                                    <th>Size In Inch</th>
+                                    <th>GSM</th>
+                                    <th>Product Group</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <div>
+                            <div class="row pull-left col-md-6 col-sm-12">
+                                Showing {{paginationData.from}} to {{paginationData.to}} of {{paginationData.total}}
+                                Entries
+                            </div>
+
+                            <div class="row pull-right col-md-6 col-sm-12">
+                                <nav>
+                                    <pagination-controls id="response-list" (pageChange)="getData($event)">
+                                    </pagination-controls>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,162 @@
+<section id="configuration">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-12">
+                            <span class="card-title font-medium-3">Customer Master</span>
+                            <button type="button" class="btn btn-success btn-primary btn-min-width mb-1 ml-2"
+                                [routerLink]="['/auth/customer-master/form/new']">
+                                <i class="ft-plus"></i> Add
+                            </button>
+                            <div class="chart-info" style="float: right; margin-top: 10px;">
+                                <span class="activerow-bg d-inline-block rounded-circle mr-1"
+                                    style="width:15px; height:15px;"></span>
+                                <span>Active</span>
+                                <span class="inactiverow-bg d-inline-block rounded-circle mr-1 ml-2"
+                                    style="width:15px; height:15px;"></span>
+                                <span>In-Active</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body collapse show">
+                    
+                    <div class="card-block card-dashboard" style="overflow-x: scroll;">
+                        <table class="table table-bordered default-ordering">
+                            <thead>
+                                <tr>
+                                    <th style="width: 80px">Action</th>
+                                    <th>
+                                        <a (click)="sort('company_name')">Company Name
+                                            <span *ngIf="key =='company_name'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('client_name')">Client Name
+                                            <span *ngIf="key =='client_name'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('email')">Email
+                                            <span *ngIf="key =='email'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('mobile')">Mobile
+                                            <span *ngIf="key =='mobile'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('active')">Active
+                                            <span *ngIf="key =='active'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('stock_active')">Stock Active
+                                            <span *ngIf="key =='stock_active'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('otp')">OTP
+                                            <span *ngIf="key =='otp'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                </tr>
+                                <tr class="searchRow">
+                                    <th>
+                                        <a class="primary p-0" data-original-title="" title="Search"
+                                            (click)="getData()">
+                                            <i class="fa fa-search font-medium-1 mr-1"></i>
+                                        </a> &nbsp;&nbsp;
+                                        <a class="danger p-0" data-original-title="" title="Clear" (click)="getReset()">
+                                            <i class="fa fa-remove font-medium-1 mr-1"></i>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.company_name"
+                                            (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.client_name" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.email" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.mobile" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <select [(ngModel)]="search.active" (change)="getData()">
+                                            <option value=""> All </option>
+                                            <option value="0"> In-Active </option>
+                                            <option value="1"> Active </option>
+                                        </select>
+                                    </th>
+                                    <th>
+                                        <select [(ngModel)]="search.stock_active" (change)="getData()">
+                                            <option value=""> All </option>
+                                            <option value="1"> In-Active </option>
+                                            <option value="0"> Active </option>
+                                        </select>
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.otp" (keyup)="getData()">
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let d of itemArray |  paginate: {
+                                                              itemsPerPage: paginationData.per_page,
+                                                              currentPage: paginationData.current_page,
+                                                              totalItems: paginationData.total,
+                                                              id: 'response-list'
+                                                      }" [ngClass]="{ 'activerow-color' : d.active == 1, 'inactiverow-color' : d.active == 0}">
+                                    <td>
+                                        <a class="warning p-0" data-original-title="" title="Edit"
+                                            [routerLink]="['/auth/customer-master/form/'+d.id]">
+                                            <i class="fa fa-edit font-medium-1 mr-2"></i>
+                                        </a>
+                                    </td>
+                                    <td>{{d.company_name}}</td>
+                                    <td>{{d.client_name}}</td>
+                                    <td>{{d.email}}</td>
+                                    <td>{{d.mobile}}</td>
+                                    <td>{{d.active == 0 ? 'In-Active' : 'Active'}}</td>
+                                    <td>{{d.stock_active == 1 ? 'In-Active' : 'Active'}}</td>
+                                    <td>{{d.otp}}</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>Action</th>
+                                    <th>Company Name</th>
+                                    <th>Client Name</th>
+                                    <th>Email</th>
+                                    <th>Mobile</th>
+                                    <th>Active</th>
+                                    <th>Stock Active</th>
+                                    <th>OTP</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <div>
+                            <div class="row pull-left col-md-6 col-sm-12">
+                                Showing {{paginationData.from}} to {{paginationData.to}} of {{paginationData.total}}
+                                Entries
+                            </div>
+
+                            <div class="row pull-right col-md-6 col-sm-12">
+                                <nav>
+                                    <pagination-controls id="response-list" (pageChange)="getData($event)">
+                                    </pagination-controls>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

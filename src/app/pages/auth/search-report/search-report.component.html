@@ -1,0 +1,49 @@
+<div class="col-md-12">
+    <div class="card">
+      <div class="card-header">
+        <strong> Search Report </strong>
+      </div>
+      <div class="card-block mt-3">
+        <form class="form-horizontal" [formGroup]="userForm" (ngSubmit)="addOrUpdate(userForm)">
+  
+          <div class="form-group row">
+            <label class="col-md-2 form-control-label pl-5 requiredField" for="text-input">From</label>
+            <div class="col-md-4">
+              <input type="date" formControlName="from" id="text-input" class="form-control" placeholder="From">
+              <span class="text-danger"
+                [hidden]="!(userForm.controls.from.invalid && (userForm.controls.from.touched || formTouched))">
+                <small>Please enter From</small>
+              </span>
+            </div>
+            <label class="col-md-2 form-control-label pl-5 requiredField" for="text-input">To</label>
+            <div class="col-md-4">
+              <input type="date" formControlName="to" id="text-input" class="form-control" placeholder="To">
+              <span class="text-danger"
+                [hidden]="!(userForm.controls.to.invalid && (userForm.controls.to.touched || formTouched))">
+                <small>Please enter To</small>
+              </span>
+            </div>
+          </div>
+          <div class="form-group row">
+            <label class="col-md-2 form-control-label pl-5" for="text-input">Report</label>
+            <div class="col-md-4">
+              <label for="radio2">
+                <input type="radio" formControlName="wise" value="Customer"> Customer Wise
+              </label> &nbsp;&nbsp;&nbsp;
+              <label for="radio1">
+                <input type="radio" formControlName="wise" value="Size"> Size Wise
+              </label>
+            </div>
+        </div>
+  
+          <div class="form-group row text-center">
+            <div class="col-md-5">
+              <button type="submit" [disabled]="isProcessing" class="btn btn-success btn-primary">
+                Export <i class="ft-thumbs-up position-right"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,101 @@
+<section id="configuration">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-12">
+                            <span class="card-title font-medium-3">Option Master</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body collapse show">
+
+                    <div class="card-block card-dashboard" style="overflow-x: scroll;">
+                        <table class="table table-bordered default-ordering">
+                            <thead>
+                                <tr>
+                                    <th style="width: 80px">Action</th>
+                                    <th>
+                                        <a (click)="sort('id')">ID
+                                            <span *ngIf="key =='id'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('detail')">Detail
+                                            <span *ngIf="key =='detail'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <a (click)="sort('value')">Value
+                                            <span *ngIf="key =='value'" class="{{class}}"> </span>
+                                        </a>
+                                    </th>
+                                </tr>
+                                <tr class="searchRow">
+                                    <th>
+                                        <a class="primary p-0" data-original-title="" title="Search"
+                                            (click)="getData()">
+                                            <i class="fa fa-search font-medium-1 mr-1"></i>
+                                        </a> &nbsp;&nbsp;
+                                        <a class="danger p-0" data-original-title="" title="Clear" (click)="getReset()">
+                                            <i class="fa fa-remove font-medium-1 mr-1"></i>
+                                        </a>
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.id" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.detail" (keyup)="getData()">
+                                    </th>
+                                    <th>
+                                        <input type="text" name="" [(ngModel)]="search.value" (keyup)="getData()">
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let d of itemArray |  paginate: {
+                                                              itemsPerPage: paginationData.per_page,
+                                                              currentPage: paginationData.current_page,
+                                                              totalItems: paginationData.total,
+                                                              id: 'response-list'
+                                                      }">
+                                    <td>
+                                        <a class="warning p-0" data-original-title="" title="Edit"
+                                            [routerLink]="['/auth/option-master/form/'+d.id]">
+                                            <i class="fa fa-edit font-medium-1 mr-2"></i>
+                                        </a>
+                                    </td>
+                                    <td>{{d.id}}</td>
+                                    <td>{{d.detail}}</td>
+                                    <td>{{d.value}}</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>Action</th>
+                                    <th>ID</th>
+                                    <th>Detail</th>
+                                    <th>Value</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <div>
+                            <div class="row pull-left col-md-6 col-sm-12">
+                                Showing {{paginationData.from}} to {{paginationData.to}} of {{paginationData.total}}
+                                Entries
+                            </div>
+
+                            <div class="row pull-right col-md-6 col-sm-12">
+                                <nav>
+                                    <pagination-controls id="response-list" (pageChange)="getData($event)">
+                                    </pagination-controls>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
