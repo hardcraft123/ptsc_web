@@ -58,8 +58,8 @@ export class LoginPageComponent implements OnInit, OnDestroy {
   qrExpiresIn!: number;
   isQrLoading = true;
 
-  private qrApiUrl = "http://127.0.0.1:8000/apis/auth/generate-qr";
-  private checkQrStatusUrl = "http://127.0.0.1:8000/apis/auth/check-qr-status";
+  private qrApiUrl = "https://admin.paptechsales.com/apis/auth/generate-qr";
+  private checkQrStatusUrl = "https://admin.paptechsales.com/apis/auth/check-qr-status";
 
   private qrStatusSub?: Subscription;
 
@@ -129,11 +129,6 @@ export class LoginPageComponent implements OnInit, OnDestroy {
 
             // ✅ Start polling AFTER token is ready
             this.startQrStatusCheck();
-            this.handleQrLoginSuccess({
-              token: "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC8xMjcuMC4wLjE6ODAwMFwvYXBpc1wvYXV0aFwvc2Nhbi1xci1sb2dpbiIsImlhdCI6MTc3MDIzMzY4NywiZXhwIjoxNzcwMjM3Mjg3LCJuYmYiOjE3NzAyMzM2ODcsImp0aSI6ImlrOWJ4RldUczR0Z0MyaGYiLCJzdWIiOjEsInBydiI6IjhkNjNkNmFlZmEzNTc0ZTgwNjJkMDQ4ZmM2Yjk4ZDkyYTRlMzFkZjkifQ.6urB9Wt09_vXnlSS8uKQeKkmgAxtCjLLsLxx92bOUeM",
-              customer_data: { mobile: "8087000299", id: "1" },
-            });
-
           }
 
           this.isQrLoading = false;
